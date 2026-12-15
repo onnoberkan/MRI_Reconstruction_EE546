@@ -4,6 +4,8 @@ import csv
 import json
 from pathlib import Path
 
+from runtime import CPU_THREADS
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

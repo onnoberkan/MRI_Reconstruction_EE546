@@ -3,6 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
+from runtime import CPU_THREADS
+
 import numpy as np
 
 from data import KneeDataset, read_split

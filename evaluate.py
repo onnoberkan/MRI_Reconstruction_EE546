@@ -4,11 +4,12 @@ import csv
 import json
 from pathlib import Path
 
+from runtime import CPU_THREADS
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from skimage.metrics import structural_similarity
 import torch
 from torch.utils.data import DataLoader
 
@@ -18,6 +19,8 @@ from physics import rss
 
 
 def volume_metrics(target, prediction):
+    # Smoke testing only imports save_preview; it does not need SciPy/SSIM.
+    from skimage.metrics import structural_similarity
     error = prediction.astype(np.float64) - target
     nmse = np.sum(error ** 2) / max(np.sum(target.astype(np.float64) ** 2), 1e-30)
     data_range = max(float(target.max()), 1e-12)
@@ -48,7 +51,7 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
-    torch.set_num_threads(4)
+    torch.set_num_threads(CPU_THREADS)
     device = torch.device(args.device)
     state = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     protocol = state["protocol"]

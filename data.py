@@ -42,7 +42,8 @@ class KneeDataset(Dataset):
                 if protocol["schema"] != 1:
                     raise ValueError("Unsupported prepared-cache schema")
                 signature = tuple(protocol[k] for k in ["acceleration", "acs_lines", "mask_seed",
-                                                        "sensitivity", "scaling", "mask_protocol"])
+                                                        "sensitivity", "scaling", "mask_protocol",
+                                                        "readout_layout_requested"])
                 if shared_protocol is not None and signature != shared_protocol:
                     raise ValueError("Prepared files mix incompatible mask/preprocessing protocols")
                 shared_protocol = signature

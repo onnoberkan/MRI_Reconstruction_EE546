@@ -29,7 +29,7 @@ verified here. The first-volume download, image inspection and V100 smoke test
 below are required before allocating the full training budget.
 
 The current mridata endpoint could not be reached by the research browsing tool.
-The downloader uses its documented route, checks HTTP status/HDF5 contents,
+The downloader uses its documented HTTP route, checks HTTP status/HDF5 contents,
 retains resumable partial files, and does not turn HTML errors into training data.
 If the first-volume download cannot be made to work within about an hour, do not
 spend the full deadline debugging the data server.
@@ -39,7 +39,7 @@ spend the full deadline debugging the data server.
 Run this on your **Mac**, replacing `YOUR_USC_USERNAME`:
 
 ```bash
-rsync -av --exclude '__pycache__' --exclude '.venv' --exclude 'data' --exclude 'runs' \
+rsync -av --exclude '.git' --exclude '__pycache__' --exclude '.venv' --exclude 'data' --exclude 'runs' \
   '/Users/apple/Desktop/USC/Classes/EE 546/stanford_knee_pilot/' \
   YOUR_USC_USERNAME@hpc-transfer1.usc.edu:/scratch1/YOUR_USC_USERNAME/stanford_knee_pilot/
 ssh YOUR_USC_USERNAME@discovery.usc.edu
@@ -77,6 +77,10 @@ cd /scratch1/$USER/stanford_knee_pilot
 module load python/3.11.9
 python3 -m venv .venv
 source .venv/bin/activate
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
 python -m pip install --upgrade pip
 python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
 python -m pip install -r requirements.txt
@@ -99,6 +103,16 @@ python -m unittest discover -s tests -v
 
 The CPU-memory column in a node availability listing is not GPU VRAM.
 
+If an older copied script reports `OpenBLAS blas_thread_init: pthread_create
+failed` while importing NumPy/SciPy, export the four limits above **before**
+starting Python, then retry. The updated entry points also import `runtime.py`
+before numerical libraries: it overrides inherited 32-thread BLAS settings and
+defaults to one CPU thread. `PILOT_CPU_THREADS` explicitly changes that limit,
+capped by `SLURM_CPUS_PER_TASK` when present. Torch uses the same count. This
+does not change how many GPUs are allocated or modify system process limits.
+Check that smoke/training runs in the allocated GPU compute-node shell; a Slurm
+allocation existing elsewhere does not move an unrelated login shell onto a GPU.
+
 ## 3. Download just one volume
 
 The UUID list comes from the MRAugment/HUMUS-Net dataset instructions. Start with
@@ -116,13 +130,19 @@ Avoid leaving an allocated GPU idle during long transfers. Resume by issuing the
 same command. An existing valid final `.h5` is skipped. `.download.json` records
 the source URL, byte count and a locally computed SHA-256 (not a publisher hash).
 
-The original mridata CLI documents an HTTP endpoint. If HTTPS is unavailable but
-the publisher's HTTP endpoint works from CARC, the explicit alternative is:
+The original mridata CLI documents an HTTP endpoint. The updated downloader uses
+that endpoint by default. If you copied an earlier version whose HTTPS connection
+times out, you can use that existing copy immediately with an explicit override:
 
 ```bash
 python download.py --uuid 52c2fd53-d233-4444-8bfd-7c454240d314 \
   --output-dir data/raw --base-url http://mridata.org/download
 ```
+
+A connect timeout on port 443 does not establish whether port 80 works or whether
+the whole server is offline. If HTTP also times out, try the same command from a
+CARC transfer node. A longer timeout or `--insecure` cannot fix an unreachable
+server; `--insecure` only affects TLS certificate verification after connection.
 
 The publisher CLI is another option, using a separate download environment if
 necessary: `mridata download UUID`. It uses the same underlying server, so it
@@ -151,6 +171,23 @@ The preparation output and adjacent `data/cache/UUID.json` identify the geometry
 - Preconverted data: retain the source converter's section convention; the last
   axis must be the intended phase-encoding axis. Verify this if using outside conversions.
 
+Legacy readout headers: some full-width Stanford exports leave `center_sample`
+at zero. The default `--readout-layout auto` recognizes that case only when every
+imaging row has exactly the encoded readout length and zero discard counts, then
+uses direct full-row placement. The exact-volume reference reconstruction also
+places full rows directly: [Stanford FSE example](https://gist.github.com/frankong/cae55ce8aa5be3a02f3c95a89ed6a569).
+For an explicit compatibility override, add `--readout-layout full-row` to
+`prepare.py`. It enforces the same length/discard checks and never crops samples.
+For bulk preparation with that override, export `PILOT_READOUT_LAYOUT=full-row`
+before submitting the updated `slurm/prepare.sbatch`. Keep this setting consistent
+for all caches, including `--skip-existing` validation. `--readout-layout header`
+strictly uses the reported center index. Both the requested and resolved modes,
+plus the unique sample-count/center/discard metadata, are saved in provenance.
+
+If the old converter fails before its first progress-bar iteration, no prepared
+cache has yet been written and the downloaded source file is untouched. Update
+`prepare.py` and rerun; do not download the volume again.
+
 These conventions are recorded and are not claimed to duplicate the exact
 HUMUS-Net preprocessing. The converter rejects non-Cartesian trajectories,
 ambiguous multiple contrasts/repetitions/averages/slabs, and unsupported readouts
@@ -165,6 +202,9 @@ The one-volume smoke test:
 3. Requires finite gradients and a lower same-section MSE after 30 updates.
 4. Writes `input_check.png`, three overfit previews, and `smoke_report.json`.
 5. Reports median warmed-up step time and peak allocated GPU memory.
+
+The smoke test does not import SSIM/SciPy just to render previews; those modules
+are loaded only when evaluation metrics are actually computed.
 
 The timing excludes disk IO, validation, and queue time; leave margin. Inspect
 `input_check.png`: the reference must look like plausible knee anatomy, and the

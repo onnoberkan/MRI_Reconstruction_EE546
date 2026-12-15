@@ -14,7 +14,7 @@ from data import KneeDataset, read_split
 from models import PilotVarNet, count_parameters
 from physics import (acs_sensitivities, expand, fft2c, fftnc_np, ifft2c,
                      line_mask, reduce, rss)
-from prepare import load_ismrmrd, prepare_one
+from prepare import load_ismrmrd, prepare_one, readout_placement
 
 
 def synthetic_volume(sections=4, size=32, seed=0):
@@ -144,6 +144,46 @@ class CoreTests(unittest.TestCase):
             np.testing.assert_array_equal(actual, expected.transpose(0, 1, 3, 2))
             self.assertEqual(actual.shape[-1], 32)  # phase encoding ky, not readout kx=16
             self.assertIn("header-sectional", info["geometry"])
+
+    def test_legacy_full_rows_with_zero_center_match_stanford_direct_reader(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "legacy.h5"
+            expected = write_raw_fixture(path, native_3d=False)
+            with h5py.File(path, "r+") as handle:
+                records = handle["dataset/data"][:]
+                records["head"]["center_sample"] = 0
+                handle["dataset/data"][:] = records
+            actual, support, info = load_ismrmrd(path)
+            np.testing.assert_array_equal(actual, expected.transpose(0, 1, 3, 2))
+            self.assertTrue(support.all())
+            self.assertIn("legacy zero", info["readout_layout"])
+            with self.assertRaisesRegex(ValueError, "center_sample"):
+                load_ismrmrd(path, readout_layout="header")
+
+    def test_full_row_mode_rejects_real_oversampling_and_discards(self):
+        dtype = [(name, "<u2") for name in
+                 ["number_of_samples", "center_sample", "discard_pre", "discard_post"]]
+        heads = np.zeros(2, dtype=dtype)
+        heads["number_of_samples"] = 32
+        heads["center_sample"] = 16
+        with self.assertRaisesRegex(ValueError, "no samples will be cropped"):
+            readout_placement(heads, 16, "full-row")
+        heads["number_of_samples"] = 16
+        heads["discard_pre"] = 1
+        with self.assertRaisesRegex(ValueError, "zero discards"):
+            readout_placement(heads, 16, "full-row")
+
+    def test_valid_partial_readout_keeps_header_placement(self):
+        dtype = [(name, "<u2") for name in
+                 ["number_of_samples", "center_sample", "discard_pre", "discard_post"]]
+        heads = np.zeros(2, dtype=dtype)
+        heads["number_of_samples"] = 8
+        heads["center_sample"] = 4
+        start, lo, hi, resolved, summary = readout_placement(heads, 16)
+        np.testing.assert_array_equal(start, [4, 4])
+        np.testing.assert_array_equal(lo, [0, 0])
+        np.testing.assert_array_equal(hi, [8, 8])
+        self.assertEqual(resolved, "header center_sample")
 
     def test_cache_sensitivities_do_not_use_unacquired_data(self):
         with tempfile.TemporaryDirectory() as folder:

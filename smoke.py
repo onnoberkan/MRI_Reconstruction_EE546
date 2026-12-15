@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import time
 
+from runtime import CPU_THREADS
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -30,7 +32,7 @@ def main():
         parser.error("Use at least five steps")
     if args.output_dir.exists() and any(args.output_dir.iterdir()):
         parser.error("Use an empty output directory")
-    torch.set_num_threads(4)
+    torch.set_num_threads(CPU_THREADS)
     device = torch.device(args.device)
     if device.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA unavailable: inspect your environment and Slurm GPU allocation")
@@ -49,7 +51,7 @@ def main():
     torch.testing.assert_close(reduce(expand(probe, sens), sens), probe, rtol=1e-4, atol=1e-4)
     report = {"purpose": "same-section overfit and timing only; no held-out claim",
               "volume": sample["volume"], "source_slice": sample["source_slice"],
-              "input_shape": list(y.shape), "torch": torch.__version__,
+              "input_shape": list(y.shape), "torch": torch.__version__, "cpu_threads": CPU_THREADS,
               "cuda_runtime": torch.version.cuda, "device": str(device),
               "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
               "gpu_memory_gib": torch.cuda.get_device_properties(device).total_memory / 2**30

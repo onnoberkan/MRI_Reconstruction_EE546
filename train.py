@@ -8,6 +8,8 @@ import platform
 import signal
 import time
 
+from runtime import CPU_THREADS
+
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
@@ -67,7 +69,7 @@ def main():
         parser.error("Step/interval/cascade counts must be positive")
     if args.max_hours <= 0 or args.workers < 0:
         parser.error("max-hours must be positive and workers nonnegative")
-    torch.set_num_threads(max(1, min(4, int(os.environ.get("SLURM_CPUS_PER_TASK", 4)))))
+    torch.set_num_threads(CPU_THREADS)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     if args.device == "cuda" and not torch.cuda.is_available():
@@ -113,6 +115,7 @@ def main():
                 "cuda_runtime": torch.version.cuda, "device": str(device),
                 "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
                 "parameters": count_parameters(model), "cnn_width": model.cnn_width,
+                "cpu_threads": CPU_THREADS,
                 "arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}}
     (args.run_dir / "environment.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(json.dumps(metadata, indent=2), flush=True)

@@ -9,14 +9,18 @@ import json
 from pathlib import Path
 import uuid as uuidlib
 
+from runtime import CPU_THREADS
+
 import h5py
 import requests
 from tqdm import tqdm
 
 HDF5_MAGIC = b"\x89HDF\r\n\x1a\n"
+# Match the publisher's CLI. HTTPS on this legacy host is not assumed available.
+DEFAULT_BASE_URL = "http://mridata.org/download"
 
 
-def download(uuid, output_dir, base_url="https://mridata.org/download"):
+def download(uuid, output_dir, base_url=DEFAULT_BASE_URL):
     uuid = str(uuidlib.UUID(uuid))
     output_dir.mkdir(parents=True, exist_ok=True)
     final = output_dir / f"{uuid}.h5"
@@ -75,9 +79,13 @@ def download(uuid, output_dir, base_url="https://mridata.org/download"):
         }, indent=2) + "\n")
         print(f"Validated {final}")
     except requests.RequestException as exc:
-        raise SystemExit(f"Download failed: {exc}\nPartial data retained. Retry the same command. "
-                         "If the endpoint is unavailable, use the documented mridata CLI or website; "
-                         "do not rename HTML pages as .h5.") from exc
+        retained = (f"Partial file retained: {partial} ({partial.stat().st_size:,} bytes)."
+                    if partial.exists() else "No partial data file was created.")
+        raise SystemExit(f"Download failed: {exc}\n{retained}\n"
+                         "A connection timeout occurs before data processing. If running on a compute "
+                         "node, try the same command from hpc-transfer1.usc.edu with the shared path. "
+                         "The original mridata CLI uses http://mridata.org/download; override "
+                         "--base-url explicitly if needed. Do not repeatedly retry an unreachable host.") from exc
 
 
 def main():
@@ -86,7 +94,7 @@ def main():
     group.add_argument("--uuid")
     group.add_argument("--uuid-file", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--base-url", default="https://mridata.org/download")
+    parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     args = parser.parse_args()
     uuids = [args.uuid] if args.uuid else [line.strip() for line in args.uuid_file.read_text().splitlines()
                                           if line.strip() and not line.startswith("#")]

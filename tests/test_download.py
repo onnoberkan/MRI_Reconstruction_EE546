@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import h5py
 import numpy as np
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from download import download
@@ -34,6 +35,14 @@ def response(data, status=200, content_range=None):
 
 
 class DownloadTests(unittest.TestCase):
+    def test_connection_timeout_reports_no_nonexistent_partial_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch("download.requests.get", side_effect=requests.ConnectTimeout("test timeout")) as request:
+                with self.assertRaisesRegex(SystemExit, "No partial data file was created"):
+                    download(UUID, Path(folder))
+            self.assertEqual(request.call_args.args[0], f"http://mridata.org/download/{UUID}")
+            self.assertEqual(list(Path(folder).iterdir()), [])
+
     def test_html_is_rejected_before_creating_data_file(self):
         with tempfile.TemporaryDirectory() as folder:
             with patch("download.requests.get", return_value=response(b"<html>server error</html>")):
