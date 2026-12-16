@@ -1,0 +1,17 @@
+{
+  "split": "test",
+  "checkpoint": "/scratch1/berkan/stanford_knee_pilot/runs/capacity_fastmri_seed0/fastmri_unet_1m_w8_seed0/best.pt",
+  "checkpoint_step": 11500,
+  "model": "fastmri_unet",
+  "volumes": 4,
+  "subjects": 4,
+  "data_fingerprint": "f936b0aa3129a0da032cb45794c1ca4f76e4a9068ffacb9b64104d11ccf5538c",
+  "mean_per_volume": {
+    "nmse": 0.01694572090045681,
+    "ssim": 0.9002686960008079,
+    "mse": 2879352528.118945,
+    "zf_nmse": 0.0400209351391833,
+    "zf_ssim": 0.8385324576727724
+  },
+  "note": "Metrics over selected sections only; SSIM data_range=reference volume maximum; unclipped predictions; no clinical or fastMRI leaderboard claim"
+}

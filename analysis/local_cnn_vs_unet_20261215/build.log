@@ -1,0 +1,59 @@
+{
+  "checks_passed": 480,
+  "figures": 14,
+  "output": "/Users/apple/Desktop/USC/Classes/EE 546/stanford_knee_pilot/analysis/local_cnn_vs_unet_20261215/outputs",
+  "findings": {
+    "cnn_best_nmse_budget_m": 5,
+    "cnn_best_ssim_budget_m": 10,
+    "cnn_1_to_5_nmse_reduction_pct": 1.069499650758976,
+    "cnn_1_to_10_nmse_reduction_pct": 0.7683122198217429,
+    "unet_1_to_10_nmse_reduction_pct": 12.08715838404515,
+    "partial_cnn_20m_last_logged_step": 11550,
+    "partial_cnn_20m_best_observed_step": 8000,
+    "comparison_window_steps": 20000,
+    "matches": [
+      {
+        "budget_m": 1,
+        "cnn_parameters": 999492,
+        "unet_parameters": 969798,
+        "parameter_difference_pct": 3.06187474092543,
+        "cnn_test_nmse": 0.014519120407521489,
+        "unet_test_nmse": 0.01694572090045681,
+        "cnn_relative_nmse_reduction_pct": 14.319842201991584,
+        "cnn_test_ssim": 0.9103081378513084,
+        "unet_test_ssim": 0.9002686960008079,
+        "cnn_ssim_increase": 0.01003944185050043,
+        "cnn_nmse_volume_wins": 4,
+        "cnn_ssim_volume_wins": 4
+      },
+      {
+        "budget_m": 5,
+        "cnn_parameters": 4998570,
+        "unet_parameters": 4908678,
+        "parameter_difference_pct": 1.831287364948353,
+        "cnn_test_nmse": 0.01436383846546977,
+        "unet_test_nmse": 0.015610007171759623,
+        "cnn_relative_nmse_reduction_pct": 7.983139870328316,
+        "cnn_test_ssim": 0.9108698671081482,
+        "unet_test_ssim": 0.9047195241211768,
+        "cnn_ssim_increase": 0.006150342986971369,
+        "cnn_nmse_volume_wins": 4,
+        "cnn_ssim_volume_wins": 4
+      },
+      {
+        "budget_m": 10,
+        "cnn_parameters": 9984012,
+        "unet_parameters": 10241094,
+        "parameter_difference_pct": -2.5102982161866683,
+        "cnn_test_nmse": 0.014407568231219869,
+        "unet_test_nmse": 0.014897464775900354,
+        "cnn_relative_nmse_reduction_pct": 3.28845580137227,
+        "cnn_test_ssim": 0.9114042825897786,
+        "unet_test_ssim": 0.9074675509616151,
+        "cnn_ssim_increase": 0.003936731628163437,
+        "cnn_nmse_volume_wins": 4,
+        "cnn_ssim_volume_wins": 4
+      }
+    ]
+  }
+}

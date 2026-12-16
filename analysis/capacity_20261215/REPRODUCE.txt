@@ -1,0 +1,11 @@
+Stanford knee capacity findings - December 15, 2026
+
+Evidence: the user-supplied capacity_report_20261215.tar.gz.
+Extract it into inputs/ beside these scripts.
+1. python analyze_capacity.py --archive /path/to/capacity_report_20261215.tar.gz
+   Dependencies: numpy, pandas, matplotlib.
+2. python build_report.py (reportlab, Pillow).
+No archived experiment code is executed; no training or inference is run.
+The report compares only four E2E-VarNet-style U-Net sizes: ~1M/5M/10M/20M.
+See outputs/analysis_summary.json for source hashes and the audit.
+The HTML file is self-contained and can be opened offline.

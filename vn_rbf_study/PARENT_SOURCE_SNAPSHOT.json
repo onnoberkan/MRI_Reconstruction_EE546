@@ -1,0 +1,13 @@
+{
+  "fastmri_refiner.py": "34c5cc3f9021f30b6dc02fa35e5bb7f1c4cb11aab70998403ead9fb577ebf030",
+  "data.py": "53fe36a55e48971e6528c48681feaed192e96d089879cfccf96c8010aad371d2",
+  "physics.py": "9ff458e1bf222bf2f85fac6ec85b5b6f157aa3672c73e2e937e7ddf43373ea8d",
+  "runtime.py": "554bc078da06aa568224eeb80d07f56bb6ff03402b9e44fd49df4af691e75341",
+  "train.py": "9d0eb6e95d75921e1d8b39815ad60c84522767919482681e2fe77cd13c40be2d",
+  "evaluate.py": "4f7036ff4a0c8f8ab36e3ac3e1fb6bc38a61a2bb2541770eab5ed1e4898ce5d7",
+  "capacity_sweep.py": "6bd299e2fcde4980af612c11cee0fe19aced6d28a5741717c498901ab582a7c7",
+  "slurm/common.sh": "05f911212b731a5fac55f77e8b4aa1ccd0f5fe88d07032458e0be0a7bc17979c",
+  "slurm/capacity.sbatch": "48ad3e1cef6252bda4a46a442f9bf8b6339360335b6db21aeae23c208c6850ff",
+  "slurm/submit_capacity.sh": "83dbee557120120210bc8a1fb2fc238702f8ddf861ded4465a187da48626f5dc",
+  "legacy_models.py": "61c21717718b317f5808cc6e3b12870837177818e4f52bedb427e8e8e692534b"
+}

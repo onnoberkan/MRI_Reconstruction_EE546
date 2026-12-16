@@ -1,0 +1,186 @@
+{
+  "archive_sha256": "9fd8b3ee6fd3ac169bd2e339ae3fa86a52f7b84383e4e8458b197ff285198579",
+  "audit": {
+    "completed_runs": 3,
+    "updates_per_run": 20000,
+    "same_recorded_protocol_except_refiner": true,
+    "same_dataset_fingerprint": true,
+    "same_recorded_gpu_software": true,
+    "same_zero_filled_metrics": true,
+    "summary_means_reconciled": true,
+    "best_checkpoint_selection_reconciled": true,
+    "rendered_reference_and_zf_panels_identical": true,
+    "train_volumes": 11,
+    "validation_volumes": 4,
+    "test_volumes": 4,
+    "test_sections_per_volume": 24,
+    "training_seeds": 1,
+    "subject_note": "one UUID/volume per subject; verify against source metadata",
+    "scope": "Recorded metadata consistency; original tensors/checkpoints/source revision not in archive"
+  },
+  "models": {
+    "local": {
+      "parameters": 975642,
+      "test_nmse_mean": 0.0143940261152194,
+      "test_ssim_mean": 0.9109605851903863,
+      "test_nmse_min": 0.0111885446530712,
+      "test_nmse_max": 0.0160737740876985,
+      "nmse_reduction_vs_zf_ratio_of_means_pct": 64.03375866865576,
+      "best_validation_step": 17000,
+      "best_validation_nmse": 0.0158400812074508,
+      "last_validation_nmse": 0.016131851079869,
+      "last_vs_best_validation_increase_pct": 1.8419720744926371,
+      "time_to_best_validation_seconds": 1401.4447953472843,
+      "training_validation_seconds": 1646.7366277682595,
+      "peak_allocated_gpu_gib": 1.306635856628418,
+      "logged_step_seconds_median": 0.07789027364924545,
+      "last_1000_step_logged_train_mse_mean": 0.00198375833570021,
+      "last_1000_step_train_snapshot_count": 20
+    },
+    "dilated": {
+      "parameters": 975642,
+      "test_nmse_mean": 0.015502569001744099,
+      "test_ssim_mean": 0.9047338384445845,
+      "test_nmse_min": 0.0110410002913832,
+      "test_nmse_max": 0.0177315005385169,
+      "nmse_reduction_vs_zf_ratio_of_means_pct": 61.26385116232327,
+      "best_validation_step": 5500,
+      "best_validation_nmse": 0.0172598482928199,
+      "last_validation_nmse": 0.0179047263903273,
+      "last_vs_best_validation_increase_pct": 3.7362906473266566,
+      "time_to_best_validation_seconds": 3285.111278139055,
+      "training_validation_seconds": 11930.051201961935,
+      "peak_allocated_gpu_gib": 1.4614524841308594,
+      "logged_step_seconds_median": 0.5875372185837477,
+      "last_1000_step_logged_train_mse_mean": 0.001665767433587415,
+      "last_1000_step_train_snapshot_count": 20
+    },
+    "unet": {
+      "parameters": 982150,
+      "test_nmse_mean": 0.0150186519783966,
+      "test_ssim_mean": 0.9088942621924752,
+      "test_nmse_min": 0.010965761610464,
+      "test_nmse_max": 0.0173354851819347,
+      "nmse_reduction_vs_zf_ratio_of_means_pct": 62.47301087252133,
+      "best_validation_step": 5500,
+      "best_validation_nmse": 0.0170496920857328,
+      "last_validation_nmse": 0.0174939133891281,
+      "last_vs_best_validation_increase_pct": 2.605450592078573,
+      "time_to_best_validation_seconds": 119.9891411587596,
+      "training_validation_seconds": 416.49072457896546,
+      "peak_allocated_gpu_gib": 0.2019739151000976,
+      "logged_step_seconds_median": 0.016156125115230652,
+      "last_1000_step_logged_train_mse_mean": 0.00169700927799563,
+      "last_1000_step_train_snapshot_count": 20
+    }
+  },
+  "paired_comparisons": [
+    {
+      "first": "local",
+      "second": "unet",
+      "nmse_first_minus_second_mean": -0.0006246258631772009,
+      "ssim_first_minus_second_mean": 0.0020663229979110687,
+      "nmse_wins_first": 3,
+      "ssim_wins_first": 3,
+      "nmse_relative_reduction_first_vs_second_pct": 4.159000848249805,
+      "per_volume": [
+        {
+          "volume": "530a812a-4870-4d01-9db4-772c853d693c.h5",
+          "nmse_first_minus_second": 0.00022278304260719972,
+          "ssim_first_minus_second": -0.002519884755396551
+        },
+        {
+          "volume": "54c077b2-7d68-4e77-b729-16afbccae9ac.h5",
+          "nmse_first_minus_second": -0.0006657467022362015,
+          "ssim_first_minus_second": 0.0021664291222942555
+        },
+        {
+          "volume": "7a9f028c-8667-48aa-8e08-0acf3320c8d4.h5",
+          "nmse_first_minus_second": -0.0012617110942362009,
+          "ssim_first_minus_second": 0.004362046003186459
+        },
+        {
+          "volume": "b65b9167-a0d0-4295-9dd5-74641b3dd7e6.h5",
+          "nmse_first_minus_second": -0.0007938286988436009,
+          "ssim_first_minus_second": 0.0042567016215601106
+        }
+      ]
+    },
+    {
+      "first": "local",
+      "second": "dilated",
+      "nmse_first_minus_second_mean": -0.0011085428865247001,
+      "ssim_first_minus_second_mean": 0.006226746745801676,
+      "nmse_wins_first": 3,
+      "ssim_wins_first": 4,
+      "nmse_relative_reduction_first_vs_second_pct": 7.150704418086984,
+      "per_volume": [
+        {
+          "volume": "530a812a-4870-4d01-9db4-772c853d693c.h5",
+          "nmse_first_minus_second": 0.00014754436168800018,
+          "ssim_first_minus_second": 0.00018267802711702252
+        },
+        {
+          "volume": "54c077b2-7d68-4e77-b729-16afbccae9ac.h5",
+          "nmse_first_minus_second": -0.0015666661187191018,
+          "ssim_first_minus_second": 0.0073561828500563475
+        },
+        {
+          "volume": "7a9f028c-8667-48aa-8e08-0acf3320c8d4.h5",
+          "nmse_first_minus_second": -0.0016577264508183982,
+          "ssim_first_minus_second": 0.0077180293159796465
+        },
+        {
+          "volume": "b65b9167-a0d0-4295-9dd5-74641b3dd7e6.h5",
+          "nmse_first_minus_second": -0.0013573233382493007,
+          "ssim_first_minus_second": 0.009650096790053686
+        }
+      ]
+    },
+    {
+      "first": "unet",
+      "second": "dilated",
+      "nmse_first_minus_second_mean": -0.0004839170233474992,
+      "ssim_first_minus_second_mean": 0.004160423747890607,
+      "nmse_wins_first": 4,
+      "ssim_wins_first": 4,
+      "nmse_relative_reduction_first_vs_second_pct": 3.1215279434850807,
+      "per_volume": [
+        {
+          "volume": "530a812a-4870-4d01-9db4-772c853d693c.h5",
+          "nmse_first_minus_second": -7.523868091919954e-05,
+          "ssim_first_minus_second": 0.0027025627825135734
+        },
+        {
+          "volume": "54c077b2-7d68-4e77-b729-16afbccae9ac.h5",
+          "nmse_first_minus_second": -0.0009009194164829003,
+          "ssim_first_minus_second": 0.005189753727762092
+        },
+        {
+          "volume": "7a9f028c-8667-48aa-8e08-0acf3320c8d4.h5",
+          "nmse_first_minus_second": -0.00039601535658219736,
+          "ssim_first_minus_second": 0.003355983312793187
+        },
+        {
+          "volume": "b65b9167-a0d0-4295-9dd5-74641b3dd7e6.h5",
+          "nmse_first_minus_second": -0.0005634946394056997,
+          "ssim_first_minus_second": 0.0053933951684935755
+        }
+      ]
+    }
+  ],
+  "efficiency": {
+    "local_over_unet_training_time": 3.9538374580441418,
+    "dilated_over_unet_training_time": 28.644218221239235,
+    "local_over_unet_peak_allocated_memory": 6.469329744788348,
+    "unet_parameter_excess_vs_local_pct": 0.6670479540651142
+  },
+  "limitations": [
+    "Single initialization and four test subjects under one-UUID-per-subject assumption",
+    "Fixed masks and 24 selected sections per volume",
+    "Two cascades, fixed approximate ACS maps, custom small refiners",
+    "One shared learning rate; equal updates and nearly equal parameters, unequal compute",
+    "PNG previews only: no floating point predictions for new spatial metrics",
+    "No population-level significance or clinical interpretation claimed"
+  ]
+}

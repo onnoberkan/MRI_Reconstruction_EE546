@@ -1,0 +1,8 @@
+{
+  "completed_steps": 20000,
+  "requested_steps": 20000,
+  "completed_budget": true,
+  "best_val_nmse": 0.015756248837627655,
+  "elapsed_seconds_this_session": 4303.352875066921,
+  "elapsed_seconds_total": 4303.35287604481
+}

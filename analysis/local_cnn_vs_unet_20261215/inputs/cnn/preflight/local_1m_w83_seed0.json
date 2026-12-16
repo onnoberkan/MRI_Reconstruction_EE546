@@ -1,0 +1,34 @@
+{
+  "model_config": {
+    "kind": "local",
+    "cascades": 2,
+    "unet_width": 8,
+    "cnn_width": 83
+  },
+  "parameters": 999492,
+  "volume": "9a740e7b-8fc3-46f9-9f70-1b7bedec37e4.h5",
+  "source_slice": 130,
+  "input_shape": [
+    1,
+    8,
+    320,
+    320
+  ],
+  "device": "cuda",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "torch": "2.5.1+cu121",
+  "cuda_runtime": "12.1",
+  "deterministic_cudnn": true,
+  "cpu_threads": 1,
+  "losses": [
+    0.009714792482554913,
+    0.016415312886238098,
+    0.009443910792469978,
+    0.009608609601855278,
+    0.009505128487944603,
+    0.009243085980415344
+  ],
+  "median_step_seconds_after_first": 0.0778698050417006,
+  "peak_allocated_gpu_gib": 1.3214731216430664,
+  "note": "Finite native-shape training check; excludes loading/validation/checkpoints. Not a training-time forecast or held-out result."
+}

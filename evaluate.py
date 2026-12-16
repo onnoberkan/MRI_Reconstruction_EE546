@@ -1,4 +1,4 @@
-"""Evaluate a frozen checkpoint once on val or test; save paired-volume metrics."""
+"""Evaluate a frozen checkpoint on train, val or test; paired-volume metrics."""
 import argparse
 import csv
 import json
@@ -47,7 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
-    parser.add_argument("--split", choices=["val", "test"], default="test")
+    parser.add_argument("--split", choices=["train", "val", "test"], default="test")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()

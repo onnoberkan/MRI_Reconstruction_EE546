@@ -1,0 +1,18 @@
+Verification completed December 15, 2026.
+
+480 source/data checks passed in build_figures.py. Both the initial archive
+import and a standalone rebuild using only bundled inputs completed successfully.
+
+Verified all 14 PNG files decode and all 14 SVG files parse. Verified the HTML
+contains 14 valid embedded PNG images, nonempty alternative text, and valid
+internal navigation targets. Visually inspected the complete figure set;
+capacity-note placement and the long y-axis label were corrected before export.
+
+Machine-readable tables contain eight models and 133 complete per-volume rows
+(seven completed models x 19 train/validation/test volumes). The partial 20M CNN
+has missing test NMSE/SSIM, not fabricated or inferred values. The attached 10M
+Slurm log agrees with the archived selected step and all split NMSE values.
+
+The supplied U-Net report still matches its original SHA-256 hash. No original
+experiment data, sources, weights, plans or report files were modified. The
+original 799MB CNN ZIP was read without loading/extracting checkpoints.

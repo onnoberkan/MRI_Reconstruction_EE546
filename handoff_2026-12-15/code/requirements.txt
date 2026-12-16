@@ -1,0 +1,7 @@
+# Install a CUDA-enabled PyTorch separately; see README.md.
+numpy>=1.26,<3
+h5py>=3.10,<4
+matplotlib>=3.8,<4
+scikit-image>=0.22,<1
+requests>=2.32.4,<3
+tqdm>=4.66,<5

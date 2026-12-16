@@ -1,0 +1,53 @@
+{
+  "source_archive": "capacity_report_20261215.tar.gz",
+  "comparison_steps": 15000,
+  "original_training_steps": 20000,
+  "example_order_prefix_matches": true,
+  "controls": [
+    {
+      "label": "fastmri_unet_1m_w8_seed0",
+      "source_training_steps": 20000,
+      "comparison_window_steps": 15000,
+      "checkpoint_step": 11500,
+      "parameters": 969798,
+      "test_metrics": {
+        "nmse": 0.01694572090045681,
+        "ssim": 0.9002686960008079,
+        "mse": 2879352528.118945,
+        "zf_nmse": 0.0400209351391833,
+        "zf_ssim": 0.8385324576727724
+      },
+      "run_directory_basename": "fastmri_unet_1m_w8_seed0"
+    },
+    {
+      "label": "fastmri_unet_10m_w26_seed0",
+      "source_training_steps": 20000,
+      "comparison_window_steps": 15000,
+      "checkpoint_step": 5000,
+      "parameters": 10241094,
+      "test_metrics": {
+        "nmse": 0.014897464775900354,
+        "ssim": 0.9074675509616151,
+        "mse": 2531989821.1003113,
+        "zf_nmse": 0.0400209351391833,
+        "zf_ssim": 0.8385324576727724
+      },
+      "run_directory_basename": "fastmri_unet_10m_w26_seed0"
+    },
+    {
+      "label": "fastmri_unet_20m_w36_seed0",
+      "source_training_steps": 20000,
+      "comparison_window_steps": 15000,
+      "checkpoint_step": 4000,
+      "parameters": 19633254,
+      "test_metrics": {
+        "nmse": 0.014253489782479221,
+        "ssim": 0.9100090320044636,
+        "mse": 2424370978.7326956,
+        "zf_nmse": 0.0400209351391833,
+        "zf_ssim": 0.8385324576727724
+      },
+      "run_directory_basename": "fastmri_unet_20m_w36_seed0"
+    }
+  ]
+}

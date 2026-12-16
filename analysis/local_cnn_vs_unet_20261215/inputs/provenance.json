@@ -1,0 +1,14 @@
+{
+  "cnn_archive": {
+    "name": "capacity_local_four_budgets_seed0.zip",
+    "sha256": "4fb54f0f6081a98835a5cf2a72cfc96829bebd4e189f771b04e6e63e38c65b66"
+  },
+  "reference_report": {
+    "name": "Stanford_Knee_Capacity_Findings_2026-12-15.html",
+    "sha256": "c0b3f59dd87b8d3eb91cd79185e172369402a0ef3db51668d3a788dcd0747421"
+  },
+  "cnn_log": {
+    "name": "capacity-16208309_2.out",
+    "sha256": "d4b4e65e1f00176aaf6873d5ac2e866628e7ce1725a24c4899f09e6889a85cd7"
+  }
+}

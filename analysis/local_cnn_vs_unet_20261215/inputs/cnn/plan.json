@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "family": "local",
+  "source_sha256": {
+    "capacity_sweep.py": "6bd299e2fcde4980af612c11cee0fe19aced6d28a5741717c498901ab582a7c7",
+    "fastmri_refiner.py": "34c5cc3f9021f30b6dc02fa35e5bb7f1c4cb11aab70998403ead9fb577ebf030",
+    "models.py": "61c21717718b317f5808cc6e3b12870837177818e4f52bedb427e8e8e692534b",
+    "train.py": "9d0eb6e95d75921e1d8b39815ad60c84522767919482681e2fe77cd13c40be2d",
+    "evaluate.py": "4f7036ff4a0c8f8ab36e3ac3e1fb6bc38a61a2bb2541770eab5ed1e4898ce5d7",
+    "physics.py": "9ff458e1bf222bf2f85fac6ec85b5b6f157aa3672c73e2e937e7ddf43373ea8d",
+    "data.py": "53fe36a55e48971e6528c48681feaed192e96d089879cfccf96c8010aad371d2",
+    "runtime.py": "554bc078da06aa568224eeb80d07f56bb6ff03402b9e44fd49df4af691e75341",
+    "slurm/capacity.sbatch": "48ad3e1cef6252bda4a46a442f9bf8b6339360335b6db21aeae23c208c6850ff"
+  },
+  "data_dir": "/scratch1/berkan/stanford_knee_pilot/data/cache",
+  "split_file": "/scratch1/berkan/stanford_knee_pilot/data/split_19vol_seed546.json",
+  "expected_data_fingerprint": "f936b0aa3129a0da032cb45794c1ca4f76e4a9068ffacb9b64104d11ccf5538c",
+  "steps": 20000,
+  "lr": 0.0003,
+  "data_seed": 546,
+  "validate_every": 500,
+  "log_every": 50,
+  "max_hours": 5,
+  "loss": "MSE on per-section acquired-input-normalized RSS magnitude",
+  "selection": "minimum mean per-volume validation NMSE",
+  "precision": "float32/complex64; no AMP",
+  "batch_size": 1,
+  "jobs": [
+    {
+      "index": 0,
+      "label": "local_1m_w83_seed0",
+      "seed": 0,
+      "target_parameters": 1000000,
+      "parameters": 999492,
+      "relative_budget_error": -0.000508,
+      "model_config": {
+        "kind": "local",
+        "cascades": 2,
+        "unet_width": 8,
+        "cnn_width": 83
+      },
+      "run_dir": "/scratch1/berkan/stanford_knee_pilot/runs/capacity_local_four_budgets_seed0/local_1m_w83_seed0"
+    },
+    {
+      "index": 1,
+      "label": "local_5m_w186_seed0",
+      "seed": 0,
+      "target_parameters": 5000000,
+      "parameters": 4998570,
+      "relative_budget_error": -0.000286,
+      "model_config": {
+        "kind": "local",
+        "cascades": 2,
+        "unet_width": 8,
+        "cnn_width": 186
+      },
+      "run_dir": "/scratch1/berkan/stanford_knee_pilot/runs/capacity_local_four_budgets_seed0/local_5m_w186_seed0"
+    },
+    {
+      "index": 2,
+      "label": "local_10m_w263_seed0",
+      "seed": 0,
+      "target_parameters": 10000000,
+      "parameters": 9984012,
+      "relative_budget_error": -0.0015988,
+      "model_config": {
+        "kind": "local",
+        "cascades": 2,
+        "unet_width": 8,
+        "cnn_width": 263
+      },
+      "run_dir": "/scratch1/berkan/stanford_knee_pilot/runs/capacity_local_four_budgets_seed0/local_10m_w263_seed0"
+    },
+    {
+      "index": 3,
+      "label": "local_20m_w372_seed0",
+      "seed": 0,
+      "target_parameters": 20000000,
+      "parameters": 19960782,
+      "relative_budget_error": -0.0019609,
+      "model_config": {
+        "kind": "local",
+        "cascades": 2,
+        "unet_width": 8,
+        "cnn_width": 372
+      },
+      "run_dir": "/scratch1/berkan/stanford_knee_pilot/runs/capacity_local_four_budgets_seed0/local_20m_w372_seed0"
+    }
+  ]
+}

@@ -48,13 +48,15 @@ def validate(model, loader, device):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["local", "dilated", "unet"], required=True)
+    parser.add_argument("--model", choices=["local", "dilated", "unet", "fastmri_unet"], required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--split-file", type=Path, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=5000)
     parser.add_argument("--cascades", type=int, default=2)
     parser.add_argument("--unet-width", type=int, default=8)
+    parser.add_argument("--cnn-width", type=int,
+                        help="Explicit local/dilated CNN channels; otherwise match --unet-width")
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--data-seed", type=int, default=546)
@@ -86,7 +88,7 @@ def main():
     all_data = KneeDataset(args.data_dir, sum((split[s] for s in ["train", "val", "test"]), []))
     training = KneeDataset(args.data_dir, split["train"])
     validation = KneeDataset(args.data_dir, split["val"])
-    model = PilotVarNet(args.model, args.cascades, args.unet_width).to(device)
+    model = PilotVarNet(args.model, args.cascades, args.unet_width, args.cnn_width).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
     protocol = {"model_config": model.config, "steps": args.steps, "lr": args.lr,
                 "seed": args.seed, "data_seed": args.data_seed,

@@ -1,13 +1,14 @@
-"""Three image refiners inside identical fixed-sensitivity k-space cascades.
+"""Image refiners inside identical fixed-sensitivity k-space cascades.
 
-No spatial normalization, attention, or dropout: local/dilated refiners differ
-only in dilation. These are pilot architectures, not the original VN refiner.
+The original three refiners have no spatial normalization or dropout. The
+optional fastmri_unet refiner adds normalization and learned upsampling.
 """
 import torch
 from torch import nn
 from torch.nn import functional as F
 
 from physics import expand, reduce, rss
+from fastmri_refiner import FastMRIRefiner
 
 
 def count_parameters(model):
@@ -85,25 +86,35 @@ class Cascade(nn.Module):
 
 
 class PilotVarNet(nn.Module):
-    def __init__(self, kind, cascades=2, unet_width=8):
+    def __init__(self, kind, cascades=2, unet_width=8, cnn_width=None):
         super().__init__()
-        if kind not in {"local", "dilated", "unet"} or cascades < 1:
+        if kind not in {"local", "dilated", "unet", "fastmri_unet"} or cascades < 1 or unet_width < 1:
             raise ValueError("Invalid refiner or cascade count")
-        width = matching_cnn_width(unet_width)
+        if cnn_width is not None and (kind not in {"local", "dilated"}
+                                      or not isinstance(cnn_width, int) or cnn_width < 1):
+            raise ValueError("cnn_width must be a positive integer for a local/dilated CNN")
+        # Preserve legacy auto-matching when loading existing pilot checkpoints.
+        width = matching_cnn_width(unet_width) if cnn_width is None else cnn_width
         self.config = dict(kind=kind, cascades=cascades, unet_width=unet_width)
+        if cnn_width is not None:
+            self.config["cnn_width"] = cnn_width
         self.cnn_width = width
         self.cascades = nn.ModuleList([
-            Cascade(SmallUNet(unet_width) if kind == "unet" else
+            Cascade(FastMRIRefiner(unet_width) if kind == "fastmri_unet" else
+                    SmallUNet(unet_width) if kind == "unet" else
                     ConvRefiner(width, dilated=kind == "dilated"))
             for _ in range(cascades)
         ])
-        # Small, nonzero initial corrections; every layer has a gradient at step 1.
+        # Small final-layer weights, preserving the original pilot initialization.
+        # The normalized refiner also restores its input-channel means, so its
+        # complete initial correction need not be near zero.
         for module in self.modules():
-            if isinstance(module, nn.Conv2d):
-                nn.init.kaiming_normal_(module.weight, a=0.1)
-                nn.init.zeros_(module.bias)
+            if isinstance(module, (nn.Conv2d, nn.ConvTranspose2d)):
+                nn.init.kaiming_normal_(module.weight, a=0.2 if kind == "fastmri_unet" else 0.1)
+                if module.bias is not None:
+                    nn.init.zeros_(module.bias)
         for cascade in self.cascades:
-            last = cascade.refiner.out if kind == "unet" else cascade.refiner.layers[-1]
+            last = cascade.refiner.out if kind in {"unet", "fastmri_unet"} else cascade.refiner.layers[-1]
             with torch.no_grad():
                 last.weight.mul_(0.01)
 

@@ -1,0 +1,93 @@
+{
+  "geometry": "header-sectional; transposed 2D k-space axes=(kx,ky); mask along ky",
+  "source_format": "ISMRMRD",
+  "encoded_xyz": [
+    320,
+    320,
+    1
+  ],
+  "readout_layout": "full-row (legacy zero center_sample)",
+  "readout_metadata": {
+    "encoded_x": 320,
+    "number_of_samples": [
+      320
+    ],
+    "center_sample": [
+      0
+    ],
+    "discard_pre": [
+      0
+    ],
+    "discard_post": [
+      0
+    ]
+  },
+  "chop_y": 0,
+  "chop_z": 1,
+  "duplicate_rows_averaged": false,
+  "prewhitening": "none",
+  "source_file": "8ad53ab7-07f9-4864-98d0-dc43145ff588.h5",
+  "schema": 1,
+  "source_sections": 256,
+  "selected_indices": [
+    64,
+    70,
+    75,
+    81,
+    86,
+    92,
+    97,
+    103,
+    108,
+    114,
+    119,
+    125,
+    130,
+    136,
+    141,
+    147,
+    152,
+    158,
+    163,
+    169,
+    174,
+    180,
+    185,
+    191
+  ],
+  "readout_layout_requested": "full-row",
+  "requested_sections": 24,
+  "source_sha256": "d77d71ead8b18a84ac7a59a9181ee3d66b0605550c0d2d19fdbf3cec7dabb454",
+  "acceleration": 4.0,
+  "acs_lines": 24,
+  "mask_seed": 0,
+  "sensitivity": "fixed ACS coil images divided by RSS; not ESPIRiT",
+  "scaling": "per-section acquired zero-filled RSS 99th percentile",
+  "mask_protocol": "fixed random columns per section, all ACS columns; intersect native support",
+  "effective_acceleration_relative_to_native_support": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+  ]
+}

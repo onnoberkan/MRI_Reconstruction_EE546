@@ -1,0 +1,17 @@
+{
+  "split": "val",
+  "checkpoint": "/scratch1/berkan/stanford_knee_pilot/runs/capacity_local_four_budgets_seed0/local_10m_w263_seed0/best.pt",
+  "checkpoint_step": 7500,
+  "model": "local",
+  "volumes": 4,
+  "subjects": 4,
+  "data_fingerprint": "f936b0aa3129a0da032cb45794c1ca4f76e4a9068ffacb9b64104d11ccf5538c",
+  "mean_per_volume": {
+    "nmse": 0.015882330305649874,
+    "ssim": 0.9111269646813375,
+    "mse": 2803156123.622895,
+    "zf_nmse": 0.043396328834907544,
+    "zf_ssim": 0.830152944706524
+  },
+  "note": "Metrics over selected sections only; SSIM data_range=reference volume maximum; unclipped predictions; no clinical or fastMRI leaderboard claim"
+}

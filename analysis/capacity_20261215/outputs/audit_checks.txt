@@ -1,0 +1,231 @@
+19 distinct volumes; volume splits disjoint
+Recorded subject identifiers are disjoint; biological identity not independently verified
+24 selected sections per volume
+Recorded effective acceleration is 4.0 for all 456 sections
+fastmri: sidecars reproduce planned metadata fingerprint
+fastmri: archived source hash matches capacity_sweep.py
+fastmri: archived source hash matches fastmri_refiner.py
+fastmri: archived source hash matches models.py
+fastmri: archived source hash matches train.py
+fastmri: archived source hash matches evaluate.py
+fastmri: archived source hash matches physics.py
+fastmri: archived source hash matches data.py
+fastmri: archived source hash matches runtime.py
+fastmri: archived source hash matches slurm/capacity.sbatch
+fastmri_unet_1m_w8_seed0: recorded model and parameter count match plan
+fastmri_unet_1m_w8_seed0: protocol matches steps
+fastmri_unet_1m_w8_seed0: protocol matches lr
+fastmri_unet_1m_w8_seed0: protocol matches data_seed
+fastmri_unet_1m_w8_seed0: protocol matches loss
+fastmri_unet_1m_w8_seed0: protocol matches precision
+fastmri_unet_1m_w8_seed0: protocol matches batch_size
+fastmri_unet_1m_w8_seed0: initialization seed matches plan
+fastmri_unet_1m_w8_seed0: six finite preflight updates and matching model
+fastmri_unet_5m_w18_seed0: recorded model and parameter count match plan
+fastmri_unet_5m_w18_seed0: protocol matches steps
+fastmri_unet_5m_w18_seed0: protocol matches lr
+fastmri_unet_5m_w18_seed0: protocol matches data_seed
+fastmri_unet_5m_w18_seed0: protocol matches loss
+fastmri_unet_5m_w18_seed0: protocol matches precision
+fastmri_unet_5m_w18_seed0: protocol matches batch_size
+fastmri_unet_5m_w18_seed0: initialization seed matches plan
+fastmri_unet_5m_w18_seed0: six finite preflight updates and matching model
+fastmri_unet_10m_w26_seed0: recorded model and parameter count match plan
+fastmri_unet_10m_w26_seed0: protocol matches steps
+fastmri_unet_10m_w26_seed0: protocol matches lr
+fastmri_unet_10m_w26_seed0: protocol matches data_seed
+fastmri_unet_10m_w26_seed0: protocol matches loss
+fastmri_unet_10m_w26_seed0: protocol matches precision
+fastmri_unet_10m_w26_seed0: protocol matches batch_size
+fastmri_unet_10m_w26_seed0: initialization seed matches plan
+fastmri_unet_10m_w26_seed0: six finite preflight updates and matching model
+fastmri_unet_20m_w36_seed0: recorded model and parameter count match plan
+fastmri_unet_20m_w36_seed0: protocol matches steps
+fastmri_unet_20m_w36_seed0: protocol matches lr
+fastmri_unet_20m_w36_seed0: protocol matches data_seed
+fastmri_unet_20m_w36_seed0: protocol matches loss
+fastmri_unet_20m_w36_seed0: protocol matches precision
+fastmri_unet_20m_w36_seed0: protocol matches batch_size
+fastmri_unet_20m_w36_seed0: initialization seed matches plan
+fastmri_unet_20m_w36_seed0: six finite preflight updates and matching model
+fastmri_unet_1m_w8_seed0: completed all 20,000 updates
+fastmri_unet_1m_w8_seed0: split and fingerprint match supplied cohort
+fastmri_unet_1m_w8_seed0: common comparison field steps
+fastmri_unet_1m_w8_seed0: common comparison field lr
+fastmri_unet_1m_w8_seed0: common comparison field seed
+fastmri_unet_1m_w8_seed0: common comparison field data_seed
+fastmri_unet_1m_w8_seed0: common comparison field loss
+fastmri_unet_1m_w8_seed0: common comparison field precision
+fastmri_unet_1m_w8_seed0: common comparison field batch_size
+fastmri_unet_1m_w8_seed0: two cascades
+fastmri_unet_1m_w8_seed0: complete ordered learning history
+fastmri_unet_1m_w8_seed0: expected validation schedule
+fastmri_unet_1m_w8_seed0/train: evaluation identity matches
+fastmri_unet_1m_w8_seed0/train: validation-selected checkpoint
+fastmri_unet_1m_w8_seed0/train: complete per-volume coverage
+fastmri_unet_1m_w8_seed0/train: recorded subject IDs match
+fastmri_unet_1m_w8_seed0/train: finite CSV values
+fastmri_unet_1m_w8_seed0/train: summary mean agrees with CSV nmse
+fastmri_unet_1m_w8_seed0/train: summary mean agrees with CSV ssim
+fastmri_unet_1m_w8_seed0/train: summary mean agrees with CSV mse
+fastmri_unet_1m_w8_seed0/train: summary mean agrees with CSV zf_nmse
+fastmri_unet_1m_w8_seed0/train: summary mean agrees with CSV zf_ssim
+fastmri_unet_1m_w8_seed0/val: evaluation identity matches
+fastmri_unet_1m_w8_seed0/val: validation-selected checkpoint
+fastmri_unet_1m_w8_seed0/val: complete per-volume coverage
+fastmri_unet_1m_w8_seed0/val: recorded subject IDs match
+fastmri_unet_1m_w8_seed0/val: finite CSV values
+fastmri_unet_1m_w8_seed0/val: summary mean agrees with CSV nmse
+fastmri_unet_1m_w8_seed0/val: summary mean agrees with CSV ssim
+fastmri_unet_1m_w8_seed0/val: summary mean agrees with CSV mse
+fastmri_unet_1m_w8_seed0/val: summary mean agrees with CSV zf_nmse
+fastmri_unet_1m_w8_seed0/val: summary mean agrees with CSV zf_ssim
+fastmri_unet_1m_w8_seed0/test: evaluation identity matches
+fastmri_unet_1m_w8_seed0/test: validation-selected checkpoint
+fastmri_unet_1m_w8_seed0/test: complete per-volume coverage
+fastmri_unet_1m_w8_seed0/test: recorded subject IDs match
+fastmri_unet_1m_w8_seed0/test: finite CSV values
+fastmri_unet_1m_w8_seed0/test: summary mean agrees with CSV nmse
+fastmri_unet_1m_w8_seed0/test: summary mean agrees with CSV ssim
+fastmri_unet_1m_w8_seed0/test: summary mean agrees with CSV mse
+fastmri_unet_1m_w8_seed0/test: summary mean agrees with CSV zf_nmse
+fastmri_unet_1m_w8_seed0/test: summary mean agrees with CSV zf_ssim
+fastmri_unet_1m_w8_seed0: supplied capacity comparison agrees with underlying files
+fastmri_unet_5m_w18_seed0: completed all 20,000 updates
+fastmri_unet_5m_w18_seed0: split and fingerprint match supplied cohort
+fastmri_unet_5m_w18_seed0: common comparison field steps
+fastmri_unet_5m_w18_seed0: common comparison field lr
+fastmri_unet_5m_w18_seed0: common comparison field seed
+fastmri_unet_5m_w18_seed0: common comparison field data_seed
+fastmri_unet_5m_w18_seed0: common comparison field loss
+fastmri_unet_5m_w18_seed0: common comparison field precision
+fastmri_unet_5m_w18_seed0: common comparison field batch_size
+fastmri_unet_5m_w18_seed0: two cascades
+fastmri_unet_5m_w18_seed0: complete ordered learning history
+fastmri_unet_5m_w18_seed0: expected validation schedule
+fastmri_unet_5m_w18_seed0/train: evaluation identity matches
+fastmri_unet_5m_w18_seed0/train: validation-selected checkpoint
+fastmri_unet_5m_w18_seed0/train: complete per-volume coverage
+fastmri_unet_5m_w18_seed0/train: recorded subject IDs match
+fastmri_unet_5m_w18_seed0/train: finite CSV values
+fastmri_unet_5m_w18_seed0/train: summary mean agrees with CSV nmse
+fastmri_unet_5m_w18_seed0/train: summary mean agrees with CSV ssim
+fastmri_unet_5m_w18_seed0/train: summary mean agrees with CSV mse
+fastmri_unet_5m_w18_seed0/train: summary mean agrees with CSV zf_nmse
+fastmri_unet_5m_w18_seed0/train: summary mean agrees with CSV zf_ssim
+fastmri_unet_5m_w18_seed0/train: zero-filled baselines agree
+fastmri_unet_5m_w18_seed0/val: evaluation identity matches
+fastmri_unet_5m_w18_seed0/val: validation-selected checkpoint
+fastmri_unet_5m_w18_seed0/val: complete per-volume coverage
+fastmri_unet_5m_w18_seed0/val: recorded subject IDs match
+fastmri_unet_5m_w18_seed0/val: finite CSV values
+fastmri_unet_5m_w18_seed0/val: summary mean agrees with CSV nmse
+fastmri_unet_5m_w18_seed0/val: summary mean agrees with CSV ssim
+fastmri_unet_5m_w18_seed0/val: summary mean agrees with CSV mse
+fastmri_unet_5m_w18_seed0/val: summary mean agrees with CSV zf_nmse
+fastmri_unet_5m_w18_seed0/val: summary mean agrees with CSV zf_ssim
+fastmri_unet_5m_w18_seed0/val: zero-filled baselines agree
+fastmri_unet_5m_w18_seed0/test: evaluation identity matches
+fastmri_unet_5m_w18_seed0/test: validation-selected checkpoint
+fastmri_unet_5m_w18_seed0/test: complete per-volume coverage
+fastmri_unet_5m_w18_seed0/test: recorded subject IDs match
+fastmri_unet_5m_w18_seed0/test: finite CSV values
+fastmri_unet_5m_w18_seed0/test: summary mean agrees with CSV nmse
+fastmri_unet_5m_w18_seed0/test: summary mean agrees with CSV ssim
+fastmri_unet_5m_w18_seed0/test: summary mean agrees with CSV mse
+fastmri_unet_5m_w18_seed0/test: summary mean agrees with CSV zf_nmse
+fastmri_unet_5m_w18_seed0/test: summary mean agrees with CSV zf_ssim
+fastmri_unet_5m_w18_seed0/test: zero-filled baselines agree
+fastmri_unet_5m_w18_seed0: supplied capacity comparison agrees with underlying files
+fastmri_unet_10m_w26_seed0: completed all 20,000 updates
+fastmri_unet_10m_w26_seed0: split and fingerprint match supplied cohort
+fastmri_unet_10m_w26_seed0: common comparison field steps
+fastmri_unet_10m_w26_seed0: common comparison field lr
+fastmri_unet_10m_w26_seed0: common comparison field seed
+fastmri_unet_10m_w26_seed0: common comparison field data_seed
+fastmri_unet_10m_w26_seed0: common comparison field loss
+fastmri_unet_10m_w26_seed0: common comparison field precision
+fastmri_unet_10m_w26_seed0: common comparison field batch_size
+fastmri_unet_10m_w26_seed0: two cascades
+fastmri_unet_10m_w26_seed0: complete ordered learning history
+fastmri_unet_10m_w26_seed0: expected validation schedule
+fastmri_unet_10m_w26_seed0/train: evaluation identity matches
+fastmri_unet_10m_w26_seed0/train: validation-selected checkpoint
+fastmri_unet_10m_w26_seed0/train: complete per-volume coverage
+fastmri_unet_10m_w26_seed0/train: recorded subject IDs match
+fastmri_unet_10m_w26_seed0/train: finite CSV values
+fastmri_unet_10m_w26_seed0/train: summary mean agrees with CSV nmse
+fastmri_unet_10m_w26_seed0/train: summary mean agrees with CSV ssim
+fastmri_unet_10m_w26_seed0/train: summary mean agrees with CSV mse
+fastmri_unet_10m_w26_seed0/train: summary mean agrees with CSV zf_nmse
+fastmri_unet_10m_w26_seed0/train: summary mean agrees with CSV zf_ssim
+fastmri_unet_10m_w26_seed0/train: zero-filled baselines agree
+fastmri_unet_10m_w26_seed0/val: evaluation identity matches
+fastmri_unet_10m_w26_seed0/val: validation-selected checkpoint
+fastmri_unet_10m_w26_seed0/val: complete per-volume coverage
+fastmri_unet_10m_w26_seed0/val: recorded subject IDs match
+fastmri_unet_10m_w26_seed0/val: finite CSV values
+fastmri_unet_10m_w26_seed0/val: summary mean agrees with CSV nmse
+fastmri_unet_10m_w26_seed0/val: summary mean agrees with CSV ssim
+fastmri_unet_10m_w26_seed0/val: summary mean agrees with CSV mse
+fastmri_unet_10m_w26_seed0/val: summary mean agrees with CSV zf_nmse
+fastmri_unet_10m_w26_seed0/val: summary mean agrees with CSV zf_ssim
+fastmri_unet_10m_w26_seed0/val: zero-filled baselines agree
+fastmri_unet_10m_w26_seed0/test: evaluation identity matches
+fastmri_unet_10m_w26_seed0/test: validation-selected checkpoint
+fastmri_unet_10m_w26_seed0/test: complete per-volume coverage
+fastmri_unet_10m_w26_seed0/test: recorded subject IDs match
+fastmri_unet_10m_w26_seed0/test: finite CSV values
+fastmri_unet_10m_w26_seed0/test: summary mean agrees with CSV nmse
+fastmri_unet_10m_w26_seed0/test: summary mean agrees with CSV ssim
+fastmri_unet_10m_w26_seed0/test: summary mean agrees with CSV mse
+fastmri_unet_10m_w26_seed0/test: summary mean agrees with CSV zf_nmse
+fastmri_unet_10m_w26_seed0/test: summary mean agrees with CSV zf_ssim
+fastmri_unet_10m_w26_seed0/test: zero-filled baselines agree
+fastmri_unet_10m_w26_seed0: supplied capacity comparison agrees with underlying files
+fastmri_unet_20m_w36_seed0: completed all 20,000 updates
+fastmri_unet_20m_w36_seed0: split and fingerprint match supplied cohort
+fastmri_unet_20m_w36_seed0: common comparison field steps
+fastmri_unet_20m_w36_seed0: common comparison field lr
+fastmri_unet_20m_w36_seed0: common comparison field seed
+fastmri_unet_20m_w36_seed0: common comparison field data_seed
+fastmri_unet_20m_w36_seed0: common comparison field loss
+fastmri_unet_20m_w36_seed0: common comparison field precision
+fastmri_unet_20m_w36_seed0: common comparison field batch_size
+fastmri_unet_20m_w36_seed0: two cascades
+fastmri_unet_20m_w36_seed0: complete ordered learning history
+fastmri_unet_20m_w36_seed0: expected validation schedule
+fastmri_unet_20m_w36_seed0/train: evaluation identity matches
+fastmri_unet_20m_w36_seed0/train: validation-selected checkpoint
+fastmri_unet_20m_w36_seed0/train: complete per-volume coverage
+fastmri_unet_20m_w36_seed0/train: recorded subject IDs match
+fastmri_unet_20m_w36_seed0/train: finite CSV values
+fastmri_unet_20m_w36_seed0/train: summary mean agrees with CSV nmse
+fastmri_unet_20m_w36_seed0/train: summary mean agrees with CSV ssim
+fastmri_unet_20m_w36_seed0/train: summary mean agrees with CSV mse
+fastmri_unet_20m_w36_seed0/train: summary mean agrees with CSV zf_nmse
+fastmri_unet_20m_w36_seed0/train: summary mean agrees with CSV zf_ssim
+fastmri_unet_20m_w36_seed0/train: zero-filled baselines agree
+fastmri_unet_20m_w36_seed0/val: evaluation identity matches
+fastmri_unet_20m_w36_seed0/val: validation-selected checkpoint
+fastmri_unet_20m_w36_seed0/val: complete per-volume coverage
+fastmri_unet_20m_w36_seed0/val: recorded subject IDs match
+fastmri_unet_20m_w36_seed0/val: finite CSV values
+fastmri_unet_20m_w36_seed0/val: summary mean agrees with CSV nmse
+fastmri_unet_20m_w36_seed0/val: summary mean agrees with CSV ssim
+fastmri_unet_20m_w36_seed0/val: summary mean agrees with CSV mse
+fastmri_unet_20m_w36_seed0/val: summary mean agrees with CSV zf_nmse
+fastmri_unet_20m_w36_seed0/val: summary mean agrees with CSV zf_ssim
+fastmri_unet_20m_w36_seed0/val: zero-filled baselines agree
+fastmri_unet_20m_w36_seed0/test: evaluation identity matches
+fastmri_unet_20m_w36_seed0/test: validation-selected checkpoint
+fastmri_unet_20m_w36_seed0/test: complete per-volume coverage
+fastmri_unet_20m_w36_seed0/test: recorded subject IDs match
+fastmri_unet_20m_w36_seed0/test: finite CSV values
+fastmri_unet_20m_w36_seed0/test: summary mean agrees with CSV nmse
+fastmri_unet_20m_w36_seed0/test: summary mean agrees with CSV ssim
+fastmri_unet_20m_w36_seed0/test: summary mean agrees with CSV mse
+fastmri_unet_20m_w36_seed0/test: summary mean agrees with CSV zf_nmse
+fastmri_unet_20m_w36_seed0/test: summary mean agrees with CSV zf_ssim
+fastmri_unet_20m_w36_seed0/test: zero-filled baselines agree
+fastmri_unet_20m_w36_seed0: supplied capacity comparison agrees with underlying files

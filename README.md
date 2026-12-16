@@ -1,5 +1,11 @@
 # Stanford knee: 24-hour architecture pilot
 
+For the follow-up ~1M/5M/10M/20M U-Net width experiments and CARC job arrays,
+see [CAPACITY_SWEEP.md](CAPACITY_SWEEP.md). It includes both the original U-Net
+family and a normalized fastMRI-style family with a fresh ~1M bridge baseline.
+For the corresponding local CNN capacity sweep and CARC commands, see
+[LOCAL_CNN_CAPACITY.md](LOCAL_CNN_CAPACITY.md).
+
 This folder compares three image refiners inside the **same two-cascade,
 fixed-sensitivity, multi-coil k-space reconstruction**. It is a small controlled
 study, not a reproduction of the original VN, E2E-VarNet, or HUMUS-Net results.

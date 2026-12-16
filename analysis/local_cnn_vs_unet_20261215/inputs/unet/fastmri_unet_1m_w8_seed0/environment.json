@@ -1,0 +1,28 @@
+{
+  "python": "3.11.9",
+  "torch": "2.5.1+cu121",
+  "cuda_runtime": "12.1",
+  "device": "cuda",
+  "gpu": "Tesla V100-PCIE-32GB",
+  "parameters": 969798,
+  "cnn_width": 82,
+  "cpu_threads": 1,
+  "arguments": {
+    "model": "fastmri_unet",
+    "data_dir": "/scratch1/berkan/stanford_knee_pilot/data/cache",
+    "split_file": "/scratch1/berkan/stanford_knee_pilot/data/split_19vol_seed546.json",
+    "run_dir": "/scratch1/berkan/stanford_knee_pilot/runs/capacity_fastmri_seed0/fastmri_unet_1m_w8_seed0",
+    "steps": 20000,
+    "cascades": 2,
+    "unet_width": 8,
+    "lr": 0.0003,
+    "seed": 0,
+    "data_seed": 546,
+    "workers": 2,
+    "validate_every": 500,
+    "log_every": 50,
+    "max_hours": 5.0,
+    "device": "cuda",
+    "resume": null
+  }
+}
